@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Produits - Dream Flexe</title>
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/admin.js"></script>
+    
+    <script>
+        AdminAuth.checkAuth();
+    </script>
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-logo">Dream Flexe</div>
+            <nav>
+                <ul class="admin-nav">
+                    <li class="admin-nav-item">
+                        <a href="index.html" class="admin-nav-link" id="nav-dashboard">📊 Tableau de Bord</a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="products.html" class="admin-nav-link active" id="nav-products">📦 Produits</a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="categories.html" class="admin-nav-link" id="nav-categories">🏷️ Catégories</a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="reservations.html" class="admin-nav-link" id="nav-reservations">📋 Réservations</a>
+                    </li>
+                    <li class="admin-nav-item" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+                        <button onclick="adminLogout()" style="width: 100%; background: none; border: none; cursor: pointer;">
+                            <a href="#" class="admin-nav-link" style="display: block; text-align: left;" onclick="adminLogout(); return false;">🚪 Déconnexion</a>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Admin Header -->
+            <div class="admin-header">
+                <h1>Gestion des Produits</h1>
+                <div class="admin-user-info">
+                    <span>👤 Administrateur</span>
+                    <button class="btn-logout" onclick="adminLogout()">Déconnexion</button>
+                </div>
+            </div>
+
+            <!-- Table Container -->
+            <div class="admin-table-container">
+                <div class="admin-table-header">
+                    <h2>Tous les Produits</h2>
+                    <button class="btn-add" onclick="openProductForm()">+ Ajouter un Produit</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 80px;">ID</th>
+                                <th>Nom</th>
+                                <th>Catégorie</th>
+                                <th>Prix</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <!-- Les produits s'affichent ici -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Produit -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="productFormTitle">Ajouter un Produit</h2>
+                <button type="button" class="modal-close">✕</button>
+            </div>
+
+            <form id="productForm" class="modal-form">
+                <input type="hidden" id="productId" value="">
+
+                <div class="form-group">
+                    <label class="form-label" for="productCategory">Catégorie *</label>
+                    <select id="productCategory" class="form-control" required>
+                        <option value="">-- Sélectionner une catégorie --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="productName">Nom du Produit *</label>
+                    <input type="text" id="productName" class="form-control" required placeholder="Nom du produit">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="productPrice">Prix *</label>
+                    <input type="text" id="productPrice" class="form-control" required placeholder="ex: 2500 DH">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="productDescription">Description *</label>
+                    <textarea id="productDescription" class="form-control" required placeholder="Description du produit"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="productImage">Image / Lien Image</label>
+                    <input type="text" id="productImage" class="form-control" placeholder="URL de l'image ou description">
+                </div>
+
+                <button type="submit" class="btn-submit" id="productFormBtn">Ajouter</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        setActiveNav('nav-products');
+
+        // Soumettre le formulaire produit
+        document.getElementById('productForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const productId = document.getElementById('productId').value;
+            const categoryId = document.getElementById('productCategory').value;
+            const name = document.getElementById('productName').value;
+            const price = document.getElementById('productPrice').value;
+            const description = document.getElementById('productDescription').value;
+            const image = document.getElementById('productImage').value;
+
+            if (!categoryId || !name || !price || !description) {
+                showNotification('Veuillez remplir tous les champs obligatoires', 'danger');
+                return;
+            }
+
+            if (productId) {
+                updateProduct(productId, categoryId, name, price, description, image);
+                showNotification('Produit mis à jour avec succès', 'success');
+            } else {
+                addProduct(categoryId, name, price, description, image);
+                showNotification('Produit ajouté avec succès', 'success');
+            }
+
+            closeModal('productModal');
+            displayProducts();
+        });
+    </script>
+</body>
+</html>

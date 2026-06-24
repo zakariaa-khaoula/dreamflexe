@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord Admin - Dream Flexe</title>
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/admin.js"></script>
+    
+    <script>
+        // Vérifier l'authentification
+        AdminAuth.checkAuth();
+    </script>
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-logo">Dream Flexe</div>
+            <nav>
+                <ul class="admin-nav">
+                    <li class="admin-nav-item">
+                        <a href="index.html" class="admin-nav-link active" id="nav-dashboard">📊 Tableau de Bord</a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="products.html" class="admin-nav-link" id="nav-products">📦 Produits</a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="categories.html" class="admin-nav-link" id="nav-categories">🏷️ Catégories</a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="reservations.html" class="admin-nav-link" id="nav-reservations">📋 Réservations</a>
+                    </li>
+                    <li class="admin-nav-item" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+                        <button onclick="adminLogout()" style="width: 100%; background: none; border: none; cursor: pointer;">
+                            <a href="#" class="admin-nav-link" style="display: block; text-align: left;" onclick="adminLogout(); return false;">🚪 Déconnexion</a>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Admin Header -->
+            <div class="admin-header">
+                <h1>Tableau de Bord</h1>
+                <div class="admin-user-info">
+                    <span>👤 Administrateur</span>
+                    <button class="btn-logout" onclick="adminLogout()">Déconnexion</button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Produits</div>
+                    <div class="stat-number" id="stat-products">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Catégories</div>
+                    <div class="stat-number" id="stat-categories">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Réservations</div>
+                    <div class="stat-number" id="stat-reservations">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">En Attente</div>
+                    <div class="stat-number" id="stat-pending">0</div>
+                </div>
+            </div>
+
+            <!-- Bienvenue -->
+            <div style="background-color: var(--secondary-dark); border: 1px solid var(--border-color); border-radius: 8px; padding: 2rem; margin-bottom: 2rem;">
+                <h2 style="color: var(--accent-gold); margin-bottom: 1rem;">Bienvenue dans l'Administration</h2>
+                <p style="color: var(--text-secondary); line-height: 1.8;">
+                    Bienvenue dans l'espace administrateur de Dream Flexe. Vous pouvez gérer vos produits, catégories et réservations depuis ce tableau de bord. 
+                </p>
+                <p style="color: var(--text-secondary); line-height: 1.8; margin-top: 1rem;">
+                    Utilisez la barre latérale pour naviguer vers les différentes sections. Assurez-vous de sauvegarder vos modifications importantes.
+                </p>
+            </div>
+
+            <!-- Accès Rapide -->
+            <div style="background-color: var(--secondary-dark); border: 1px solid var(--border-color); border-radius: 8px; padding: 2rem;">
+                <h2 style="color: var(--accent-gold); margin-bottom: 1.5rem;">Actions Rapides</h2>
+                <div class="grid grid-3" style="gap: 1rem;">
+                    <a href="products.html" style="background-color: var(--primary-dark); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 8px; text-decoration: none; color: var(--accent-gold); text-align: center; transition: all 0.3s ease;" onmouseover="this.style.borderColor='var(--accent-gold)'" onmouseout="this.style.borderColor='var(--border-color)'">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">📦</div>
+                        <div style="font-weight: 600;">Gérer les Produits</div>
+                    </a>
+                    <a href="categories.html" style="background-color: var(--primary-dark); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 8px; text-decoration: none; color: var(--accent-gold); text-align: center; transition: all 0.3s ease;" onmouseover="this.style.borderColor='var(--accent-gold)'" onmouseout="this.style.borderColor='var(--border-color)'">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏷️</div>
+                        <div style="font-weight: 600;">Gérer les Catégories</div>
+                    </a>
+                    <a href="reservations.html" style="background-color: var(--primary-dark); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 8px; text-decoration: none; color: var(--accent-gold); text-align: center; transition: all 0.3s ease;" onmouseover="this.style.borderColor='var(--accent-gold)'" onmouseout="this.style.borderColor='var(--border-color)'">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">📋</div>
+                        <div style="font-weight: 600;">Consulter les Réservations</div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Infos Système -->
+            <div style="margin-top: 2rem; background-color: var(--secondary-dark); border: 1px solid var(--border-color); border-radius: 8px; padding: 2rem; color: var(--text-secondary); font-size: 0.9rem;">
+                <p>Version Dream Flexe 1.0 - 2024</p>
+                <p>Les données sont stockées localement dans votre navigateur.</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Initialiser le tableau de bord
+        setActiveNav('nav-dashboard');
+    </script>
+</body>
+</html>

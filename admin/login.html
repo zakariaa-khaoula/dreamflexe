@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion Admin - Dream Flexe</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <h1>Dream Flexe</h1>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem;">Espace Administrateur</p>
+
+            <div id="loginError" style="display: none;"></div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label class="form-label" for="password">Mot de Passe Administrateur</label>
+                    <input type="password" id="password" class="form-control" required placeholder="Entrez le mot de passe">
+                </div>
+
+                <button type="submit" class="btn-login">
+                    Se Connecter
+                </button>
+            </form>
+
+            <div style="margin-top: 2rem; padding: 1.5rem; background-color: var(--primary-dark); border-left: 4px solid var(--accent-gold); border-radius: 4px;">
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">
+                    <strong>Accès réservé:</strong> Cet espace est réservé à l'administrateur uniquement. Toute tentative d'accès non autorisée est interdite.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/admin.js"></script>
+    <script>
+        // Vérifier si l'utilisateur est déjà connecté
+        if (AdminAuth.isAuthenticated()) {
+            window.location.href = 'index.html';
+        }
+
+        // Gérer la soumission du formulaire
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const password = document.getElementById('password').value;
+
+            if (AdminAuth.login(password)) {
+                // Connexion réussie
+                window.location.href = 'index.html';
+            } else {
+                // Afficher le message d'erreur
+                const errorDiv = document.getElementById('loginError');
+                errorDiv.style.display = 'block';
+                errorDiv.className = 'login-error';
+                errorDiv.textContent = '❌ Mot de passe incorrect. Veuillez réessayer.';
+                
+                // Masquer le message après 3 secondes
+                setTimeout(() => {
+                    errorDiv.style.display = 'none';
+                }, 3000);
+
+                // Nettoyer le champ
+                document.getElementById('password').value = '';
+                document.getElementById('password').focus();
+            }
+        });
+    </script>
+</body>
+</html>

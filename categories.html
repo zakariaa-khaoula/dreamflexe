@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Catégories - Dream Flexe</title>
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/admin.js"></script>
+    
+    <script>
+        AdminAuth.checkAuth();
+    </script>
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-logo">Dream Flexe</div>
+            <nav>
+                <ul class="admin-nav">
+                    <li class="admin-nav-item">
+                        <a href="index.html" class="admin-nav-link" id="nav-dashboard">📊 Tableau de Bord</a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="products.html" class="admin-nav-link" id="nav-products">📦 Produits</a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="categories.html" class="admin-nav-link active" id="nav-categories">🏷️ Catégories</a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="reservations.html" class="admin-nav-link" id="nav-reservations">📋 Réservations</a>
+                    </li>
+                    <li class="admin-nav-item" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+                        <button onclick="adminLogout()" style="width: 100%; background: none; border: none; cursor: pointer;">
+                            <a href="#" class="admin-nav-link" style="display: block; text-align: left;" onclick="adminLogout(); return false;">🚪 Déconnexion</a>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Admin Header -->
+            <div class="admin-header">
+                <h1>Gestion des Catégories</h1>
+                <div class="admin-user-info">
+                    <span>👤 Administrateur</span>
+                    <button class="btn-logout" onclick="adminLogout()">Déconnexion</button>
+                </div>
+            </div>
+
+            <!-- Table Container -->
+            <div class="admin-table-container">
+                <div class="admin-table-header">
+                    <h2>Toutes les Catégories</h2>
+                    <button class="btn-add" onclick="openCategoryForm()">+ Ajouter une Catégorie</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 80px;">ID</th>
+                                <th>Nom</th>
+                                <th>Description</th>
+                                <th style="width: 100px;">Produits</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoriesTableBody">
+                            <!-- Les catégories s'affichent ici -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Catégorie -->
+    <div id="categoryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="categoryFormTitle">Ajouter une Catégorie</h2>
+                <button type="button" class="modal-close">✕</button>
+            </div>
+
+            <form id="categoryForm" class="modal-form">
+                <input type="hidden" id="categoryId" value="">
+
+                <div class="form-group">
+                    <label class="form-label" for="categoryName">Nom de la Catégorie *</label>
+                    <input type="text" id="categoryName" class="form-control" required placeholder="Nom de la catégorie">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="categoryDescription">Description *</label>
+                    <textarea id="categoryDescription" class="form-control" required placeholder="Description de la catégorie"></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit" id="categoryFormBtn">Ajouter</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        setActiveNav('nav-categories');
+
+        // Soumettre le formulaire catégorie
+        document.getElementById('categoryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const categoryId = document.getElementById('categoryId').value;
+            const name = document.getElementById('categoryName').value;
+            const description = document.getElementById('categoryDescription').value;
+
+            if (!name || !description) {
+                showNotification('Veuillez remplir tous les champs', 'danger');
+                return;
+            }
+
+            if (categoryId) {
+                updateCategory(categoryId, name, description);
+                showNotification('Catégorie mise à jour avec succès', 'success');
+            } else {
+                addCategory(name, description);
+                showNotification('Catégorie ajoutée avec succès', 'success');
+            }
+
+            closeModal('categoryModal');
+            displayCategories();
+        });
+    </script>
+</body>
+</html>

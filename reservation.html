@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation - Dream Flexe</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container-fluid">
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <a href="index.html" class="navbar-brand">Dream Flexe</a>
+                <ul style="display: flex; list-style: none; gap: 1rem;">
+                    <li><a href="index.html" class="nav-link">Accueil</a></li>
+                    <li><a href="categories.html" class="nav-link">Produits</a></li>
+                    <li><a href="reservation.html" class="nav-link active">Réservation</a></li>
+                    <li><a href="about.html" class="nav-link">À propos</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container-custom">
+            <h1>Réservation / Demande de Commande</h1>
+            <p>Remplissez le formulaire ci-dessous pour effectuer votre réservation</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <section class="section-padding">
+            <div class="container-custom">
+                <div style="max-width: 600px; margin: 0 auto;">
+                    <div id="reservationMessage" style="display: none; margin-bottom: 1.5rem;"></div>
+
+                    <form id="reservationForm" class="card-custom">
+                        <h2 style="color: var(--accent-gold); margin-bottom: 2rem;">Formulaire de Réservation</h2>
+
+                        <div class="form-group">
+                            <label class="form-label" for="reservationName">Votre Nom *</label>
+                            <input type="text" id="reservationName" class="form-control" required placeholder="Votre nom complet">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="reservationEmail">Votre Email *</label>
+                            <input type="email" id="reservationEmail" class="form-control" required placeholder="votre@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="reservationPhone">Votre Téléphone *</label>
+                            <input type="tel" id="reservationPhone" class="form-control" required placeholder="+212 5XX-XXXXXX">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="reservationDate">Date de Réservation *</label>
+                            <input type="date" id="reservationDate" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="reservationDetails">Message / Détails de la Commande *</label>
+                            <textarea id="reservationDetails" class="form-control" required placeholder="Décrivez votre demande, la quantité, les détails souhaités..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary-custom" style="width: 100%; padding: 1rem;">
+                            Envoyer la Réservation
+                        </button>
+                    </form>
+
+                    <div style="margin-top: 2rem; padding: 1.5rem; background-color: var(--secondary-dark); border-left: 4px solid var(--accent-gold); border-radius: 4px;">
+                        <h3 style="color: var(--accent-gold); margin-bottom: 1rem;">Informations Importantes</h3>
+                        <ul style="color: var(--text-secondary); line-height: 1.8;">
+                            <li>✓ Votre réservation sera traitée dans les 24 heures</li>
+                            <li>✓ Un email de confirmation vous sera envoyé</li>
+                            <li>✓ Notre équipe vous contactera pour les détails</li>
+                            <li>✓ Paiement à confirmer lors de la commande</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Dream Flexe</h4>
+                <p>Votre partenaire de confiance pour les matelas premium et les tissus de qualité.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="categories.html">Produits</a></li>
+                    <li><a href="about.html">À propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Téléphone: +212 5XX-XXXXXX</p>
+                <p>Email: contact@dreamflex.ma</p>
+                <p>Rabat, Maroc</p>
+            </div>
+            <div class="footer-section">
+                <h4>Horaires</h4>
+                <p>Lun - Ven: 09:00 - 18:00</p>
+                <p>Sam - Dim: 10:00 - 16:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Dream Flexe. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/app.js"></script>
+    <script>
+        const reservationForm = document.getElementById('reservationForm');
+        const reservationMessageDiv = document.getElementById('reservationMessage');
+
+        function displayReservationSuccess(email) {
+            reservationMessageDiv.style.display = 'block';
+            reservationMessageDiv.className = 'alert alert-success';
+            reservationMessageDiv.innerHTML = `
+                <strong>✓ Réservation envoyée avec succès!</strong><br>
+                Un email de confirmation a été envoyé à <strong>${email}</strong>.<br>
+                Notre équipe vous contactera sous peu.
+            `;
+
+            setTimeout(() => {
+                reservationMessageDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        function handleReservationSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('reservationName').value.trim();
+            const email = document.getElementById('reservationEmail').value.trim();
+            const phone = document.getElementById('reservationPhone').value.trim();
+            const message = document.getElementById('reservationDetails').value.trim();
+            const date = document.getElementById('reservationDate').value;
+
+            if (!name || !email || !phone || !message || !date) {
+                showNotification('Veuillez remplir tous les champs obligatoires', 'danger');
+                return;
+            }
+
+            if (!validateEmail(email)) {
+                showNotification('Veuillez entrer une adresse email valide', 'danger');
+                return;
+            }
+
+            if (!validatePhone(phone)) {
+                showNotification('Veuillez entrer un numéro de téléphone valide', 'danger');
+                return;
+            }
+
+            try {
+                addReservation(name, email, phone, message, date);
+                reservationForm.reset();
+                displayReservationSuccess(email);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (error) {
+                console.error('Erreur réservation:', error);
+                showNotification('Erreur lors de l’envoi de la réservation. Veuillez réessayer.', 'danger');
+            }
+        }
+
+        function initializeReservationPage() {
+            if (typeof initializeData === 'function') {
+                initializeData();
+            }
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('reservationDate').setAttribute('min', today);
+
+            if (reservationForm) {
+                reservationForm.addEventListener('submit', handleReservationSubmit);
+            }
+        }
+
+        if (document.readyState !== 'loading') {
+            initializeReservationPage();
+        } else {
+            document.addEventListener('DOMContentLoaded', initializeReservationPage);
+        }
+    </script>
+</body>
+</html>

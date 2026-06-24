@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Dream Flexe</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container-fluid">
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <a href="index.html" class="navbar-brand">Dream Flexe</a>
+                <ul style="display: flex; list-style: none; gap: 1rem;">
+                    <li><a href="index.html" class="nav-link">Accueil</a></li>
+                    <li><a href="categories.html" class="nav-link">Produits</a></li>
+                    <li><a href="reservation.html" class="nav-link">Réservation</a></li>
+                    <li><a href="about.html" class="nav-link">À propos</a></li>
+                    <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container-custom">
+            <h1>Nous Contacter</h1>
+            <p>Nous sommes à votre écoute pour répondre à toutes vos questions</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <section class="section-padding">
+            <div class="container-custom">
+                <div class="grid grid-2" style="gap: 3rem;">
+                    <!-- Formulaire Contact -->
+                    <div>
+                        <h2 style="color: var(--accent-gold); margin-bottom: 2rem; font-size: 1.8rem;">Formulaire de Contact</h2>
+                        
+                        <div id="contactMessage" style="display: none; margin-bottom: 1.5rem;"></div>
+
+                        <form id="contactForm" class="card-custom" style="background-color: transparent; border: 1px solid var(--border-color); padding: 0;">
+                            <div class="form-group">
+                                <label class="form-label" for="contactName">Votre Nom *</label>
+                                <input type="text" id="contactName" class="form-control" required placeholder="Votre nom complet">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="contactEmail">Votre Email *</label>
+                                <input type="email" id="contactEmail" class="form-control" required placeholder="votre@email.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="contactPhone">Votre Téléphone</label>
+                                <input type="tel" id="contactPhone" class="form-control" placeholder="+212 5XX-XXXXXX">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="contactSubject">Sujet *</label>
+                                <input type="text" id="contactSubject" class="form-control" required placeholder="Sujet de votre message">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="contactBody">Message *</label>
+                                <textarea id="contactBody" class="form-control" required placeholder="Votre message..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-primary-custom" style="width: 100%; padding: 1rem;">
+                                Envoyer le Message
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Infos Contact -->
+                    <div>
+                        <h2 style="color: var(--accent-gold); margin-bottom: 2rem; font-size: 1.8rem;">Informations de Contact</h2>
+
+                        <div class="info-box" style="margin-bottom: 1.5rem;">
+                            <h4>📍 Adresse</h4>
+                            <p style="color: var(--text-secondary); line-height: 1.8;">
+                                Rue de la Qualité, Quartier Premium<br>
+                                Rabat, Maroc
+                            </p>
+                        </div>
+
+                        <div class="info-box" style="margin-bottom: 1.5rem;">
+                            <h4>📞 Téléphone</h4>
+                            <p style="color: var(--text-secondary);">
+                                <a href="tel:+212XXXXXXXXX" style="color: var(--accent-gold); text-decoration: none;">
+                                    +212 5XX-XXXXXX
+                                </a>
+                            </p>
+                        </div>
+
+                        <div class="info-box" style="margin-bottom: 1.5rem;">
+                            <h4>📧 Email</h4>
+                            <p style="color: var(--text-secondary);">
+                                <a href="mailto:contact@dreamflex.ma" style="color: var(--accent-gold); text-decoration: none;">
+                                    contact@dreamflex.ma
+                                </a>
+                            </p>
+                        </div>
+
+                        <div class="info-box" style="margin-bottom: 1.5rem;">
+                            <h4>⏰ Horaires d'Ouverture</h4>
+                            <p style="color: var(--text-secondary);">
+                                <strong>Lun - Ven:</strong> 09:00 - 18:00<br>
+                                <strong>Sam - Dim:</strong> 10:00 - 16:00
+                            </p>
+                        </div>
+
+                        <div class="card-custom" style="background: linear-gradient(135deg, var(--primary-dark), var(--secondary-dark)); border: 1px solid var(--accent-gold); margin-top: 2rem;">
+                            <h4 style="color: var(--accent-gold); margin-bottom: 1rem;">💬 Temps de Réponse</h4>
+                            <p style="color: var(--text-secondary);">
+                                Nous répondons généralement à tous les messages dans un délai de <strong>24 heures</strong>. Pour les demandes urgentes, n'hésitez pas à nous appeler directement.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider" style="margin: 4rem 0;"></div>
+
+                <!-- FAQ Section -->
+                <div>
+                    <h2 class="section-title">Questions Fréquemment Posées</h2>
+                    <div class="grid grid-2" style="gap: 1.5rem;">
+                        <div class="card-custom">
+                            <h4 style="color: var(--accent-gold);">Quels sont les délais de livraison?</h4>
+                            <p style="color: var(--text-secondary);">Les livraisons sont généralement effectuées dans un délai de 5 à 10 jours ouvrables après confirmation de la commande.</p>
+                        </div>
+
+                        <div class="card-custom">
+                            <h4 style="color: var(--accent-gold);">Offrez-vous une garantie?</h4>
+                            <p style="color: var(--text-secondary);">Oui, tous nos produits bénéficient d'une garantie de qualité. En cas de problème, contactez-nous immédiatement.</p>
+                        </div>
+
+                        <div class="card-custom">
+                            <h4 style="color: var(--accent-gold);">Comment passer commande?</h4>
+                            <p style="color: var(--text-secondary);">Vous pouvez passer commande via notre formulaire de réservation en ligne ou nous contacter directement par téléphone.</p>
+                        </div>
+
+                        <div class="card-custom">
+                            <h4 style="color: var(--accent-gold);">Acceptez-vous les paiements en ligne?</h4>
+                            <p style="color: var(--text-secondary);">Oui, nous acceptons plusieurs modes de paiement. Les détails seront confirmés lors de votre réservation.</p>
+                        </div>
+
+                        <div class="card-custom">
+                            <h4 style="color: var(--accent-gold);">Puis-je retourner mon produit?</h4>
+                            <p style="color: var(--text-secondary);">Oui, nous offrons une politique de retour de 30 jours pour la plupart de nos produits, sous certaines conditions.</p>
+                        </div>
+
+                        <div class="card-custom">
+                            <h4 style="color: var(--accent-gold);">Livrez-vous en dehors du Maroc?</h4>
+                            <p style="color: var(--text-secondary);">Pour les livraisons internationales, veuillez nous contacter directement pour discuter des modalités.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Dream Flexe</h4>
+                <p>Votre partenaire de confiance pour les matelas premium et les tissus de qualité.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="categories.html">Produits</a></li>
+                    <li><a href="about.html">À propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Téléphone: +212 5XX-XXXXXX</p>
+                <p>Email: contact@dreamflex.ma</p>
+                <p>Rabat, Maroc</p>
+            </div>
+            <div class="footer-section">
+                <h4>Horaires</h4>
+                <p>Lun - Ven: 09:00 - 18:00</p>
+                <p>Sam - Dim: 10:00 - 16:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Dream Flexe. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/app.js"></script>
+    <script>
+        // Gérer la soumission du formulaire de contact
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const subject = document.getElementById('contactSubject').value.trim();
+            const message = document.getElementById('contactBody').value.trim();
+
+            // Validation
+            if (!name || !email || !subject || !message) {
+                showNotification('Veuillez remplir tous les champs obligatoires', 'danger');
+                return;
+            }
+
+            if (!validateEmail(email)) {
+                showNotification('Veuillez entrer une adresse email valide', 'danger');
+                return;
+            }
+
+            // Ajouter le message
+            addMessage(name, email, subject, message);
+            
+            // Afficher le message de succès
+            const messageDiv = document.getElementById('contactMessage');
+            messageDiv.style.display = 'block';
+            messageDiv.className = 'alert alert-success';
+            messageDiv.innerHTML = `
+                <strong>✓ Message envoyé avec succès!</strong><br>
+                Nous avons reçu votre message et nous vous répondrons dans les plus brefs délais.<br>
+                Vérifiez votre email <strong>${email}</strong> pour notre réponse.
+            `;
+
+            // Réinitialiser le formulaire
+            this.reset();
+
+            // Masquer le message après 5 secondes
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+
+            // Scroll vers le haut
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
